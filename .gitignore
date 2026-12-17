@@ -1,1 +1,5 @@
-kanlo-s3-gateway
+.DS_Store
+
+# Added by cargo
+
+/target

@@ -1,0 +1,6 @@
+[package]
+name = "kanlo-s3-gateway"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]

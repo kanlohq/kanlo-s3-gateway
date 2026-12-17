@@ -7,7 +7,7 @@
 
 **An S3-compatible gateway for storage providers that don't natively support the S3 API.**
 
-Kanlo S3 Gateway is an open-source project written in Go. It provides an S3-compatible HTTP API and translates S3 requests into the native APIs of supported storage providers.
+Kanlo S3 Gateway is an open-source project written in Rust. It provides an S3-compatible HTTP API and translates S3 requests into the native APIs of supported storage providers.
 
 The initial development focus is Azure Blob Storage, with the goal of gradually implementing a broader range of S3 API operations and supporting additional storage backends.
 
@@ -75,7 +75,7 @@ Self-hosted deployments do not require a connection to Kanlo's billing infrastru
 
 Requirements:
 
-- Go
+- Rust
 - Git
 
 Clone the repository:
@@ -85,22 +85,16 @@ git clone https://github.com/kanlo/kanlo-s3-gateway.git
 cd kanlo-s3-gateway
 ```
 
-Download dependencies:
-
-```bash
-go mod download
-```
-
 Build:
 
 ```bash
-go build ./...
+cargo build
 ```
 
 Run tests:
 
 ```bash
-go test ./...
+cargo test
 ```
 
 ## Contributing
@@ -117,6 +111,6 @@ Kanlo S3 Gateway is licensed under the MIT License. See [LICENSE](LICENSE) for d
 
 ## Project
 
-Kanlo S3 Gateway is an independent open-source project developed by RealGolf.Games UG.
+Kanlo S3 Gateway is an independent open-source project developed by RealGolf.Games UG (haftungsbeschränkt).
 
 Website: <https://kanlo.de>

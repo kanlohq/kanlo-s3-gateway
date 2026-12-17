@@ -22,7 +22,7 @@ When reporting a bug, please include:
 - Steps to reproduce the issue.
 - Expected and actual behavior.
 - Relevant logs or error messages.
-- Your Go version and operating system.
+- Your Gateway version and operating system.
 
 Please avoid including credentials, access keys, secrets, or other sensitive information in bug reports.
 
@@ -44,7 +44,7 @@ For larger changes, please discuss the proposal before starting implementation.
 ### General Guidelines
 
 - Keep changes focused and avoid unrelated modifications.
-- Follow established Go conventions.
+- Follow established Rust conventions.
 - Prefer readable and maintainable implementations.
 - Handle errors explicitly.
 - Avoid introducing unnecessary dependencies.
@@ -74,8 +74,8 @@ Avoid introducing backend-specific behavior into shared request handling when it
 Before submitting a contribution, run:
 
 ```bash
-go build ./...
-go test ./...
+cargo build
+cargo test
 ```
 
 Please ensure that your changes compile and that all relevant tests pass.
