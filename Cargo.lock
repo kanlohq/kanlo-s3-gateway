@@ -3,5 +3,9 @@
 version = 4
 
 [[package]]
-name = "kanlo-s3-gateway"
+name = "kanlo-s3-azure-gateway"
+version = "0.1.0"
+
+[[package]]
+name = "kanlo-s3-gcp-gateway"
 version = "0.1.0"

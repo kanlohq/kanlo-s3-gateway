@@ -1,6 +1,102 @@
-[package]
-name = "kanlo-s3-gateway"
+[workspace]
+resolver = "2"
+members = [
+    "bin/azure",
+    "bin/gcp"
+]
+
+[workspace.package]
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.102"
+license-file = "LICENSE"
+publish = false
 
-[dependencies]
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+overflow-checks = true  # KL Rule 9
+panic = "unwind"        # KL Rule 10
+trim-paths = "all"
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+# RGG-KL-001 Rev A, Appendix A.1
+# Paste into the workspace root Cargo.toml. Merge [profile.release] with the
+# existing profile (keep opt-level, lto, strip, ...; but panic must not be "abort").
+#
+# Level policy: "shall" rules -> deny, "should"/"will" rules -> warn.
+# make check runs with -D warnings, so warn is an error there as well.
+#
+# Every crate inherits with:
+#   [lints]
+#   workspace = true
+
+[workspace.lints.rust]
+non_ascii_idents = "deny"       # KL Rule 8
+unreachable_pub = "warn"        # KL Rule 21
+unused_must_use = "deny"        # KL Rule 48
+dead_code = "deny"              # KL Rule 55
+missing_docs = "warn"           # KL Rule 56
+unreachable_code = "deny"       # KL Rule 78
+unreachable_patterns = "deny"   # KL Rule 78
+unsafe_code = "forbid"          # KL Rule 85
+
+[workspace.lints.clippy]
+too_many_lines = "warn"                 # KL Rule 1
+cognitive_complexity = "deny"           # KL Rule 2
+allow_attributes = "deny"               # KL Rule 5
+exit = "deny"                           # KL Rule 12
+mem_forget = "deny"                     # KL Rule 13
+print_stdout = "deny"                   # KL Rule 14
+print_stderr = "deny"                   # KL Rule 14
+dbg_macro = "deny"                      # KL Rule 14
+wildcard_imports = "deny"               # KL Rule 22
+mod_module_files = "warn"               # KL Rule 23
+items_after_test_module = "warn"        # KL Rule 24
+used_underscore_binding = "deny"        # KL Rule 31
+similar_names = "warn"                  # KL Rule 32
+too_many_arguments = "warn"             # KL Rule 45
+ptr_arg = "deny"                        # KL Rule 47
+let_underscore_must_use = "deny"        # KL Rule 48
+let_underscore_future = "deny"          # KL Rule 48
+inline_always = "deny"                  # KL Rule 51
+clone_on_ref_ptr = "deny"               # KL Rule 52
+redundant_clone = "warn"                # KL Rule 53
+missing_errors_doc = "warn"             # KL Rule 57
+missing_panics_doc = "warn"             # KL Rule 57
+missing_safety_doc = "deny"             # KL Rule 57
+shadow_unrelated = "deny"               # KL Rule 59
+unreadable_literal = "warn"             # KL Rule 64
+fn_params_excessive_bools = "deny"      # KL Rule 65
+float_cmp = "deny"                      # KL Rule 67
+precedence = "deny"                     # KL Rule 72
+cast_possible_truncation = "deny"       # KL Rule 75
+cast_possible_wrap = "deny"             # KL Rule 75
+cast_sign_loss = "deny"                 # KL Rule 75
+cast_precision_loss = "deny"            # KL Rule 75
+cast_lossless = "warn"                  # KL Rule 76
+unnecessary_cast = "warn"               # KL Rule 77
+else_if_without_else = "deny"           # KL Rule 79
+wildcard_enum_match_arm = "deny"        # KL Rule 80
+match_bool = "warn"                     # KL Rule 81
+single_match = "warn"                   # KL Rule 82
+needless_range_loop = "deny"            # KL Rule 83
+undocumented_unsafe_blocks = "deny"     # KL Rule 85
+unwrap_used = "deny"                    # KL Rule 86
+expect_used = "deny"                    # KL Rule 86
+panic = "deny"                          # KL Rule 86
+todo = "deny"                           # KL Rule 86
+unimplemented = "deny"                  # KL Rule 86
+unreachable = "deny"                    # KL Rule 86
+indexing_slicing = "deny"               # KL Rule 87
+string_slice = "deny"                   # KL Rule 87
+await_holding_lock = "deny"             # KL Rule 90
+await_holding_refcell_ref = "deny"      # KL Rule 90
+host_endian_bytes = "deny"              # KL Rule 95
