@@ -8,3 +8,17 @@ publish.workspace = true
 
 [lints]
 workspace = true
+
+[dependencies]
+axum = "0.8"
+leptos = { version = "0.8", features = ["ssr"] }
+leptos_axum = "0.8"
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = "0.3"
+
+[build-dependencies]
+brotli = "8"
+which = "8"
+wasm-bindgen-cli-support = "0.2.129"
+anyhow = "1.0.104"

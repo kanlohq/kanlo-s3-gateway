@@ -1,9 +1,9 @@
 [workspace]
 resolver = "2"
 members = [
-    "bin/azure",
-    "bin/gcp"
+    "bin/*"
 ]
+default-members = ["bin/azure", "bin/gcp"]
 
 [workspace.package]
 version = "0.1.0"

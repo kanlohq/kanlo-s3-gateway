@@ -1,6 +1,15 @@
 LINUX_GLIBC := 2.35
 
-.PHONY: build-release
+.PHONY: build-release watch-playground watch-gcp watch-azure
+
+watch-playground:
+	KANLO_FORCE_WASM_BUILD=1 cargo-watch -x "run -p kanlo-s3-playground"
+
+watch-gcp:
+	cargo-watch -x "run -p kanlo-s3-gcp-gateway"
+
+watch-azure:
+	cargo-watch -x "run -p kanlo-s3-azure-gateway"
 
 build-release:
 	@echo "Building Linux binaries"
