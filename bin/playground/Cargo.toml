@@ -5,17 +5,36 @@ edition.workspace = true
 rust-version.workspace = true
 license-file.workspace = true
 publish.workspace = true
+build = "build/main.rs"
 
 [lints]
 workspace = true
 
+[features]
+default = []
+hydrate = ["leptos/hydrate"]
+
 [dependencies]
+leptos = { version = "0.8", default-features = false }
+wasm-bindgen = "0.2"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 axum = "0.8"
 leptos = { version = "0.8", features = ["ssr"] }
 leptos_axum = "0.8"
+leptos_meta = "0.8"
 tokio = { version = "1", features = ["full"] }
 tracing = "0.1"
 tracing-subscriber = "0.3"
+tower-http = { version = "0.7", features = ["trace", "cors", "compression-br", "compression-gzip", "compression-zstd"] }
+include_dir = "0.7"
+mime_guess = "2"
+brotli-decompressor = "4"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+leptos = { version = "0.8", features = ["hydrate"] }
+leptos_meta = "0.8"
+console_error_panic_hook = "0.1"
 
 [build-dependencies]
 brotli = "8"
