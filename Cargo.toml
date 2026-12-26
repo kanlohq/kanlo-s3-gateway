@@ -103,6 +103,8 @@ await_holding_refcell_ref = "deny"      # KL Rule 90
 host_endian_bytes = "deny"              # KL Rule 95
 
 [workspace.dependencies]
+kanlo-s3-bootstrap.path = "crates/kanlo-s3-bootstrap"
+
 anyhow = "1.0.104"
 brotli = "8"
 js-sys = "0.3"
@@ -112,3 +114,8 @@ wasm-bindgen-cli-support = "0.2.129"
 wasm-bindgen-futures = "0.4"
 web-sys = "0.3"
 which = "8"
+hex = "0.4"
+rand = "0.9"
+serde = "1"
+serde_json = "1.0.157"
+toml = "1.1"

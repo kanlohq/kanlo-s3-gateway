@@ -9,7 +9,7 @@ watch-gcp:
 	cargo-watch -x "run -p kanlo-s3-gcp-gateway"
 
 watch-azure:
-	cargo-watch -x "run -p kanlo-s3-azure-gateway"
+	CONFIG_FILE=./config.azure.toml cargo-watch -x "run -p kanlo-s3-azure-gateway"
 
 build-release:
 	@echo "Building Linux binaries"

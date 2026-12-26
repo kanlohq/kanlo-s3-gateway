@@ -4,3 +4,7 @@
 
 target
 target-wasm
+
+# Ignore Gateway config files
+config.azure.toml
+config.gcp.toml

@@ -1967,6 +1967,11 @@ dependencies = [
 [[package]]
 name = "kanlo-s3-azure-gateway"
 version = "0.1.0"
+dependencies = [
+ "kanlo-s3-bootstrap",
+ "tracing",
+ "tracing-subscriber",
+]
 
 [[package]]
 name = "kanlo-s3-bootstrap"
