@@ -1,11 +1,11 @@
 //! Main entry point for the Kanlo S3 Azure Gateway.
 
-use kanlo_s3_bootstrap::Provider::Azure;
+use kanlo_s3_bootstrap::{Provider::Azure, bootstrap::bootstrap};
 
 fn main() {
     tracing_subscriber::fmt::init();
 
-    match kanlo_s3_bootstrap::bootstrap(Azure) {
+    match bootstrap(Azure) {
         Ok(true) => {
             tracing::info!("Configuration completed successfully.");
             std::process::exit(0);
