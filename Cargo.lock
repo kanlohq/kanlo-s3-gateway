@@ -1160,6 +1160,7 @@ dependencies = [
  "brotli-decompressor 4.0.3",
  "console_error_panic_hook",
  "include_dir",
+ "js-sys",
  "leptos",
  "leptos_axum",
  "leptos_meta",
@@ -1170,6 +1171,8 @@ dependencies = [
  "tracing-subscriber",
  "wasm-bindgen",
  "wasm-bindgen-cli-support",
+ "wasm-bindgen-futures",
+ "web-sys",
  "which",
 ]
 

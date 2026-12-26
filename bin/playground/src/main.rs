@@ -1,9 +1,11 @@
 //! A small Web UI for testing the Kanlo S3 Gateway.
 
 mod app;
+mod client;
+mod server;
 
 #[cfg(not(target_arch = "wasm32"))]
-mod server;
+mod http;
 
 #[cfg(not(target_arch = "wasm32"))]
 mod shell;
@@ -15,7 +17,7 @@ use std::net::{Ipv4Addr, SocketAddr};
 use leptos::config::LeptosOptions;
 
 #[cfg(not(target_arch = "wasm32"))]
-use crate::server::playground_app;
+use crate::http::playground_app;
 
 #[cfg(all(feature = "hydrate", target_arch = "wasm32"))]
 use crate::app::App;
