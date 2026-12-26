@@ -1,16 +1,19 @@
 //! File upload component for the S3 Playground.
 
+use js_sys::Uint8Array;
 use leptos::prelude::*;
 use wasm_bindgen::{JsCast, JsValue};
 use wasm_bindgen_futures::{JsFuture, spawn_local};
-use js_sys::Uint8Array;
-use web_sys::{Event, HtmlInputElement, File};
+use web_sys::{Event, File, HtmlInputElement};
 
 use crate::server::upload_file::upload_file;
 
 /// File upload component for the S3 Playground.
 #[component]
-#[expect(unreachable_pub, reason = "This component is only used within this crate")]
+#[expect(
+    unreachable_pub,
+    reason = "This component is only used within this crate"
+)]
 pub(crate) fn Upload() -> impl IntoView {
     let (filename, set_filename) = signal(None::<String>);
     let (selected_file, set_selected_file) = signal(None::<File>);

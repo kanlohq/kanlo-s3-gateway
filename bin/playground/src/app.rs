@@ -1,6 +1,6 @@
+use crate::client::pages::upload::Upload;
 use leptos::prelude::*;
 use leptos_meta::{Title, provide_meta_context};
-use crate::client::pages::upload::Upload;
 
 /// The main application component.
 #[component]

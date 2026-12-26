@@ -1,0 +1,6 @@
+[s3]
+endpoint = "http://127.0.0.1:9000"
+region = "us-east-1"
+bucket = "kanlo-test"
+access_key = "kanlo"
+secret_key = "kanlo-development"

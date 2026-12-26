@@ -16,12 +16,12 @@ use axum::{
 };
 use brotli_decompressor::Decompressor;
 use include_dir::Dir;
-use leptos::config::LeptosOptions;
+use leptos::{config::LeptosOptions, context::provide_context};
 use leptos_axum::{LeptosRoutes, file_and_error_handler, generate_route_list};
 use mime_guess::from_path;
 use tower_http::{CompressionLevel, compression::CompressionLayer, trace::TraceLayer};
 
-use crate::{app::App, shell::shell};
+use crate::{AppState, app::App, shell::shell};
 
 include!(concat!(
     env!("OUT_DIR"),
@@ -29,7 +29,7 @@ include!(concat!(
 ));
 
 /// Returns the router for the Kanlo S3 Playground application.
-pub(crate) fn playground_app(leptos_options: LeptosOptions) -> Router {
+pub(crate) fn playground_app(leptos_options: LeptosOptions, state: Arc<AppState>) -> Router {
     let routes = generate_route_list(App);
 
     let router = static_routes(
@@ -40,12 +40,19 @@ pub(crate) fn playground_app(leptos_options: LeptosOptions) -> Router {
     let compression: CompressionLayer =
         CompressionLayer::new().quality(CompressionLevel::Precise(4));
     let shell_options = leptos_options.clone();
-    let shell_for_routes = shell;
 
     router
-        .leptos_routes(&leptos_options, routes, move || {
-            shell_for_routes(shell_options.clone())
-        })
+        .leptos_routes_with_context(
+            &leptos_options,
+            routes,
+            {
+                let state = state.clone();
+                move || {
+                    provide_context(state.clone());
+                }
+            },
+            move || shell(shell_options.clone()),
+        )
         .fallback(file_and_error_handler(shell))
         .layer(TraceLayer::new_for_http())
         .layer(compression)

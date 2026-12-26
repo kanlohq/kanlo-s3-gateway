@@ -8,13 +8,23 @@ mod server;
 mod http;
 
 #[cfg(not(target_arch = "wasm32"))]
+mod config;
+
+#[cfg(not(target_arch = "wasm32"))]
+mod state;
+
+#[cfg(not(target_arch = "wasm32"))]
 mod shell;
 
 #[cfg(not(target_arch = "wasm32"))]
 use std::net::{Ipv4Addr, SocketAddr};
+use std::sync::Arc;
 
 #[cfg(not(target_arch = "wasm32"))]
 use leptos::config::LeptosOptions;
+
+#[cfg(not(target_arch = "wasm32"))]
+use crate::config::Config;
 
 #[cfg(not(target_arch = "wasm32"))]
 use crate::http::playground_app;
@@ -33,9 +43,19 @@ pub fn hydrate() {
 }
 
 #[cfg(not(target_arch = "wasm32"))]
+use crate::state::AppState;
+
+#[cfg(not(target_arch = "wasm32"))]
 #[tokio::main]
 async fn main() -> std::io::Result<()> {
     tracing_subscriber::fmt::init();
+
+    let config_path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("config.toml");
+
+    let config: Config = toml::from_str(&std::fs::read_to_string(config_path)?)
+        .map_err(|error| std::io::Error::new(std::io::ErrorKind::InvalidData, error))?;
+
+    let state = Arc::new(AppState { config });
 
     let addr = SocketAddr::from((Ipv4Addr::LOCALHOST, 12345));
 
@@ -46,7 +66,7 @@ async fn main() -> std::io::Result<()> {
         .site_addr(addr)
         .build();
 
-    let router = playground_app(options);
+    let router = playground_app(options, state);
     let listener = tokio::net::TcpListener::bind(addr).await?;
 
     tracing::info!("Kanlo S3 Playground listening on {addr}");

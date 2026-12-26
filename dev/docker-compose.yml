@@ -11,5 +11,18 @@ services:
     volumes:
       - azurite_data:/data
 
+  rustfs:
+    image: rustfs/rustfs:latest
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    volumes:
+      - rustfs_data:/data
+    environment:
+      RUSTFS_ACCESS_KEY: kanlo
+      RUSTFS_SECRET_KEY: kanlo-development
+      RUSTFS_CONSOLE_ENABLE: "true"
+
 volumes:
   azurite_data:
+  rustfs_data:
