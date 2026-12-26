@@ -1,7 +1,8 @@
 [workspace]
 resolver = "2"
 members = [
-    "bin/*"
+    "bin/*",
+    "crates/*"
 ]
 default-members = ["bin/azure", "bin/gcp"]
 
@@ -100,3 +101,14 @@ string_slice = "deny"                   # KL Rule 87
 await_holding_lock = "deny"             # KL Rule 90
 await_holding_refcell_ref = "deny"      # KL Rule 90
 host_endian_bytes = "deny"              # KL Rule 95
+
+[workspace.dependencies]
+anyhow = "1.0.104"
+brotli = "8"
+js-sys = "0.3"
+leptos = { version = "0.8", default-features = false }
+wasm-bindgen = "0.2"
+wasm-bindgen-cli-support = "0.2.129"
+wasm-bindgen-futures = "0.4"
+web-sys = "0.3"
+which = "8"

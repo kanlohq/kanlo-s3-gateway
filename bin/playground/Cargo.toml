@@ -15,33 +15,12 @@ default = []
 hydrate = ["leptos/hydrate"]
 
 [dependencies]
-leptos = { version = "0.8", default-features = false }
-wasm-bindgen = "0.2"
+leptos = { workspace = true }
+wasm-bindgen = { workspace = true }
 
-web-sys = { version = "0.3", features = [
-    "console",
-    "MediaQueryList",
-    "Storage",
-    "Document",
-    "Blob",
-    "DomRect",
-    "Element",
-    "Event",
-    "HtmlElement",
-    "HtmlInputElement",
-    "KeyboardEvent",
-    "MouseEvent",
-    "Node",
-    "NodeList",
-    "Window",
-    "DragEvent",
-    "DataTransfer",
-    "UrlSearchParams",
-    "File",
-    "FileList"
-] }
-js-sys = "0.3"
-wasm-bindgen-futures = "0.4"
+web-sys = { workspace = true, features = ["console", "MediaQueryList", "Storage", "Document", "Blob", "DomRect", "Element", "Event", "HtmlElement", "HtmlInputElement", "KeyboardEvent", "MouseEvent", "Node", "NodeList", "Window", "DragEvent", "DataTransfer", "UrlSearchParams", "File", "FileList"] }
+js-sys = { workspace = true }
+wasm-bindgen-futures = { workspace = true }
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 axum = "0.8"
@@ -67,7 +46,7 @@ leptos_meta = "0.8"
 console_error_panic_hook = "0.1"
 
 [build-dependencies]
-brotli = "8"
-which = "8"
-wasm-bindgen-cli-support = "0.2.129"
-anyhow = "1.0.104"
+brotli = { workspace = true }
+which = { workspace = true }
+wasm-bindgen-cli-support = { workspace = true }
+anyhow = { workspace = true }
