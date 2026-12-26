@@ -2,8 +2,9 @@
 //!
 //! Provides functionality to bootstrap S3 resources for different cloud providers.
 
-pub mod config;
 pub mod bootstrap;
+pub mod load_config;
+pub mod types;
 mod utils;
 
 /// Represents a cloud provider for which S3 resources can be bootstrapped.

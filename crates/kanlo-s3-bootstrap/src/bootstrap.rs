@@ -3,7 +3,9 @@
 use std::{fs::OpenOptions, io::Write};
 
 use crate::{
-    Provider, config::{AzureConfig, Config, S3Config, ServerConfig}, utils::generates_keys::{generate_access_key, generate_secret_key},
+    Provider,
+    types::config::{AzureConfig, Config, S3Config, ServerConfig},
+    utils::generates_keys::{generate_access_key, generate_secret_key},
 };
 
 /// Bootstraps S3 resources for the specified cloud provider.
@@ -29,7 +31,7 @@ fn bootstrap_azure() -> Result<bool, Box<dyn std::error::Error>> {
         Err(_) => std::env::current_exe()?
             .parent()
             .ok_or("Could not determine executable directory")?
-            .join("config.toml"),
+            .join("config.azure.toml"),
     };
 
     let config = Config {
