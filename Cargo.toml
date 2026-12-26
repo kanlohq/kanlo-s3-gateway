@@ -104,6 +104,7 @@ host_endian_bytes = "deny"              # KL Rule 95
 
 [workspace.dependencies]
 kanlo-s3-bootstrap.path = "crates/kanlo-s3-bootstrap"
+kanlo-s3-server.path = "crates/kanlo-s3-server"
 
 anyhow = "1.0.104"
 brotli = "8"
@@ -119,3 +120,7 @@ rand = "0.9"
 serde = "1"
 serde_json = "1.0.157"
 toml = "1.1"
+axum = "0.8"
+tokio = { version = "1", default-features = false }
+tracing = "0.1"
+tracing-subscriber = "0.3"

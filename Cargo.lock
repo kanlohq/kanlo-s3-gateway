@@ -1968,8 +1968,8 @@ dependencies = [
 name = "kanlo-s3-azure-gateway"
 version = "0.1.0"
 dependencies = [
- "axum",
  "kanlo-s3-bootstrap",
+ "kanlo-s3-server",
  "tokio",
  "tracing",
  "tracing-subscriber",
@@ -2019,6 +2019,16 @@ dependencies = [
  "wasm-bindgen-futures",
  "web-sys",
  "which",
+]
+
+[[package]]
+name = "kanlo-s3-server"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "kanlo-s3-bootstrap",
+ "tokio",
+ "tracing",
 ]
 
 [[package]]

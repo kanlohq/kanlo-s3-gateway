@@ -36,7 +36,7 @@ fn bootstrap_azure() -> Result<bool, Box<dyn std::error::Error>> {
 
     let config = Config {
         server: ServerConfig {
-            host: "0.0.0.0".into(),
+            host: "127.0.0.1".into(),
             port: 9000,
         },
         s3: S3Config {

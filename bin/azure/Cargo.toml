@@ -11,7 +11,7 @@ workspace = true
 
 [dependencies]
 kanlo-s3-bootstrap.workspace = true
-tracing = "0.1"
-tracing-subscriber = "0.3"
-axum = "0.8"
-tokio = { version = "1", default-features = false, features = ["rt", "rt-multi-thread", "macros", "sync", "time"] }
+kanlo-s3-server.workspace = true
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "macros", "sync", "time"] }
