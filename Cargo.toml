@@ -109,7 +109,7 @@ kanlo-s3-azure.path = "crates/kanlo-s3-azure"
 kanlo-s3-gcp.path = "crates/kanlo-s3-gcp"
 
 anyhow = "1.0.104"
-brotli = "8"
+brotli = "9"
 js-sys = "0.3"
 leptos = { version = "0.8", default-features = false }
 wasm-bindgen = "0.2"
