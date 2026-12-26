@@ -11,6 +11,8 @@ workspace = true
 
 [dependencies]
 kanlo-s3-bootstrap.workspace = true
+kanlo-s3-azure.workspace = true
+kanlo-s3-gcp.workspace = true
 tracing = { workspace = true }
 axum = { workspace = true }
 tokio = { workspace = true, features = ["rt", "rt-multi-thread", "macros", "sync", "time"] }

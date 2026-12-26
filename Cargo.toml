@@ -105,6 +105,8 @@ host_endian_bytes = "deny"              # KL Rule 95
 [workspace.dependencies]
 kanlo-s3-bootstrap.path = "crates/kanlo-s3-bootstrap"
 kanlo-s3-server.path = "crates/kanlo-s3-server"
+kanlo-s3-azure.path = "crates/kanlo-s3-azure"
+kanlo-s3-gcp.path = "crates/kanlo-s3-gcp"
 
 anyhow = "1.0.104"
 brotli = "8"
